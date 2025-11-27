@@ -1,0 +1,7 @@
+{
+  "name": "Bake Love POS Management System",
+  "description": "A comprehensive Point of Sale (POS) management system for the Bake Love bakery, allowing for product management, sales tracking, inventory control, and returns processing for both snacks and sweets.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

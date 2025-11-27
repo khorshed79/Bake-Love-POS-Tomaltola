@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bake Love POS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            screens: {
+              'print': {'raw': 'print'},
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@0.15.0"
+  }
+}
+</script>
+<style>
+    html {
+      /* Set base font size to 14px (87.5% of 16px) for a more compact UI */
+      font-size: 87.5%;
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 1cm;
+      }
+      body * {
+        visibility: hidden;
+      }
+      .printable-area, .printable-area * {
+        visibility: visible;
+      }
+      .printable-area {
+        position: static;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .no-print, .no-print * {
+        display: none !important;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+      th, td {
+        border: 1px solid #ddd;
+        padding: 4px;
+        text-align: left;
+      }
+      thead {
+        background-color: #f2f2f2;
+        display: table-header-group; /* Repeat header on each printed page */
+      }
+      tr {
+        page-break-inside: avoid; /* Prevent rows from splitting across pages */
+      }
+      /* Reset containers that use overflow for scrolling on screen */
+      .printable-area [class*="overflow-"] {
+        overflow: visible !important;
+        height: auto !important;
+        max-height: none !important;
+      }
+      /* Reset sticky elements */
+      .printable-area [class*="sticky"] {
+          position: static !important;
+      }
+      /* Dark mode print adjustments */
+      .dark .printable-area, .dark .printable-area * {
+        background-color: white !important;
+        color: black !important;
+        border-color: #ddd !important;
+      }
+      .dark .text-gray-900, .dark .text-gray-800, .dark .text-gray-700, .dark .text-gray-500 {
+        color: black !important;
+      }
+      .dark .bg-white {
+        background-color: white !important;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
+    <script>
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
